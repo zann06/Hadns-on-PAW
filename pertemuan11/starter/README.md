@@ -6,6 +6,11 @@ Folder ini berisi versi awal server FastAPI untuk **Bagian 1** tugas:
 - Belum ada CORS.
 - Belum ada CRUD `/matkul`.
 
+Implementasi TODO 1 (`GET /matkul`), TODO 2 (`GET /matkul/{kode}`), model
+Pydantic, dan CRUD lengkap ada di [`../backend/main.py`](../backend/main.py).
+Folder ini sengaja dipertahankan sebagai titik awal sesuai instruksi
+"jalankan server FastAPI pertama dari folder starter".
+
 ## Menjalankan
 
 ```bash
