@@ -4,7 +4,7 @@ Data masih disimpan di list Python (in-memory). Pada Pertemuan 12 data akan
 dipindahkan ke PostgreSQL.
 """
 
-from fastapi import FastAPI, HTTPException, Query, status
+from fastapi import FastAPI, HTTPException, Query, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -208,3 +208,28 @@ def ubah_matkul(kode: str, payload: MatkulIn) -> dict[str, str | int]:
 
     matkul_list[index] = payload.model_dump()
     return matkul_list[index]
+
+
+# ---------------------------------------------------------------------------
+# DELETE /matkul/{kode}
+# ---------------------------------------------------------------------------
+@app.delete(
+    "/matkul/{kode}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Matkul"],
+)
+def hapus_matkul(kode: str) -> Response:
+    """Menghapus matkul; 404 bila kode tidak ditemukan."""
+    kode_normal = kode.strip().upper()
+    index = next(
+        (i for i, matkul in enumerate(matkul_list) if matkul["kode"] == kode_normal),
+        None,
+    )
+    if index is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Matkul dengan kode {kode_normal} tidak ditemukan.",
+        )
+
+    matkul_list.pop(index)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
