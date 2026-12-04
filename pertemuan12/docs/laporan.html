@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>124140210 - Tugas 3 Pemweb - Pertemuan 12</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+    margin: 0;
+  }
+  h1 { font-size: 19pt; margin: 0 0 4px; }
+  h2 {
+    font-size: 13pt;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #ccc;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: 14px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f2f2f2;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-left: 3px solid #555;
+    padding: 8px 10px;
+    margin: 8px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th, td { border: 1px solid #ccc; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eee; font-weight: 600; }
+  a { color: #0b4f9c; text-decoration: none; word-break: break-all; }
+  figure { margin: 10px 0; page-break-inside: avoid; }
+  figure img {
+    max-width: 100%;
+    max-height: 108mm;
+    width: auto;
+    border: 1px solid #ccc;
+    display: block;
+    margin: 0 auto;
+  }
+  figcaption { font-size: 8.5pt; color: #555; margin-top: 4px; text-align: center; }
+  .kepala { border-bottom: 2px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 16px; }
+  .sub { color: #555; font-size: 10pt; margin: 2px 0; }
+  .identitas { font-size: 9.5pt; margin-top: 10px; }
+  .identitas td { border: none; padding: 1px 0; }
+  .identitas td:first-child { width: 110px; color: #555; }
+  .skema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .tabel-er {
+    border: 1px solid #888;
+    background: #fbfbfb;
+    flex: 0 0 auto;
+  }
+  .tabel-er .judul {
+    background: #e8e8e8;
+    border-bottom: 1px solid #888;
+    padding: 5px 6px;
+    font-weight: 700;
+    font-size: 9.5pt;
+    text-align: center;
+    font-family: Consolas, monospace;
+  }
+  .tabel-er table {
+    margin: 0;
+    border: none;
+    font-size: 8.5pt;
+    border-collapse: collapse;
+  }
+  .tabel-er td {
+    border: none;
+    padding: 2.5px 9px;
+    font-family: Consolas, monospace;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  .tabel-er td.kunci { color: #8a1c1c; font-weight: 700; }
+  .tabel-er td.tipe { color: #333; }
+  .tabel-er tr.aturan td {
+    color: #555;
+    font-size: 8pt;
+    padding-top: 3px;
+    border-top: 1px dashed #ccc;
+  }
+  .relasi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    flex: 0 0 58px;
+    padding: 0 2px;
+    font-family: Consolas, monospace;
+    font-size: 8pt;
+    color: #333;
+  }
+  .relasi .garis {
+    width: 100%;
+    border-top: 1.5px solid #555;
+    position: relative;
+    margin: 14px 0;
+  }
+  .relasi .garis::before,
+  .relasi .garis::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 8px;
+    border-top: 1.5px solid #555;
+  }
+  .relasi .garis::before { left: 0; }
+  .relasi .garis::after { right: 0; }
+  .relasi .kardinal {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-weight: 700;
+  }
+  /* susunan vertikal: induk di atas, penghubung di tengah, induk lain di bawah */
+  .vertikal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .sambung {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Consolas, monospace;
+    font-size: 8pt;
+    color: #333;
+    padding: 2px 0;
+  }
+  .sambung .panah { font-size: 11pt; line-height: 1; }
+  .sambung .teks { font-weight: 700; }
+  .keterangan-er {
+    font-size: 8.5pt;
+    color: #444;
+    font-family: Consolas, monospace;
+    line-height: 1.6;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    margin-top: 8px;
+  }
+  .catatan {
+    border-left: 3px solid #0b4f9c;
+    background: #f4f7fb;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  .baru { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="kepala">
+  <h1>Tugas Praktikum Minggu 12</h1>
+  <p class="sub">PostgreSQL, SQLAlchemy, Alembic, dan Studi Kasus UTS</p>
+  <p class="sub">Mata Kuliah Pengembangan Aplikasi Web &middot; IF25-22014</p>
+  <table class="identitas">
+    <tr><td>Nama</td><td>Farid Rizky Fauzan</td></tr>
+    <tr><td>NIM</td><td>124140210</td></tr>
+    <tr><td>Kelas</td><td>RA</td></tr>
+    <tr><td>Repository</td><td><a href="https://github.com/zann06/Hadns-on-PAW">https://github.com/zann06/Hadns-on-PAW</a></td></tr>
+    <tr><td>Folder tugas</td><td><code>pertemuan12/</code></td></tr>
+    <tr><td>Tema UTS</td><td>Rak Buku Pribadi</td></tr>
+  </table>
+</div>
+
+<h2>1. Ringkasan Pekerjaan</h2>
+
+<p>
+Tugas ini melanjutkan pekerjaan Pertemuan 11. Pada P11 seluruh data API masih
+disimpan di dalam list Python, sehingga hilang setiap kali server dimatikan.
+Pada P12 data dipindahkan ke PostgreSQL, tabel dipetakan menjadi class
+SQLAlchemy, bentuk tabel dijaga oleh migrasi Alembic, dan studi kasus UTS
+berupa website <strong>Rak Buku Pribadi</strong> diubah sumber datanya dari
+<code>localStorage</code> menjadi API yang membaca basis data.
+</p>
+
+<table>
+  <tr><th style="width:70px">Bagian</th><th>Isi</th><th style="width:110px">Commit</th></tr>
+  <tr>
+    <td>1</td>
+    <td>SQL manual: <code>schema.sql</code>, <code>seed.sql</code>, dan seluruh query di <code>query.sql</code></td>
+    <td><a href="https://github.com/zann06/Hadns-on-PAW/commit/47b11b6">47b11b6</a></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>SQLAlchemy: <code>database.py</code>, <code>models.py</code>, <code>coba.py</code>, <code>tanpa_commit.py</code></td>
+    <td><a href="https://github.com/zann06/Hadns-on-PAW/commit/e361a3e">e361a3e</a></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Alembic 2 migrasi + API CRUD <code>/matkul</code> dari PostgreSQL + 13 tes</td>
+    <td><a href="https://github.com/zann06/Hadns-on-PAW/commit/53a38bb">53a38bb</a></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>API Rak Buku (kategori, buku, statistik) + 9 tes</td>
+    <td><a href="https://github.com/zann06/Hadns-on-PAW/commit/3b5c794">3b5c794</a></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Website UTS memakai API, bukan <code>localStorage</code></td>
+    <td><a href="https://github.com/zann06/Hadns-on-PAW/commit/20e83a3">20e83a3</a></td>
+  </tr>
+</table>
+
+<p>
+Jawaban lengkap 16 soal beserta tautan commit ada di
+<code>pertemuan12/JAWABAN.md</code>, dan keluaran terminal setiap pengujian ada
+di <code>pertemuan12/docs/bukti-uji.md</code>.
+</p>
+
+<div class="catatan">
+<strong>Soal password basis data.</strong> Password tidak ditulis di kode maupun
+di README. Ketiga folder yang membutuhkan koneksi (<code>starter/</code>,
+<code>backend/</code>, <code>uts-backend/</code>) membaca kredensial dari
+<code>.env</code> lewat <code>python-dotenv</code>. Berkas <code>.env</code>
+sudah masuk <code>.gitignore</code>; yang di-commit hanya
+<code>.env.example</code>. URL database untuk Alembic juga diambil dari
+<code>.env</code> saat runtime, bukan ditulis di <code>alembic.ini</code>.
+</div>
+
+<h2>2. Diagram Tabel</h2>
+
+<h3>2.1 Basis data <code>krs_124140210</code> (Bagian 1 &amp; 2)</h3>
+
+<div class="vertikal">
+  <div class="tabel-er">
+    <div class="judul">mahasiswa</div>
+    <table>
+      <tr><td class="kunci">nim</td><td class="tipe">CHAR(9)</td><td>PK</td></tr>
+      <tr><td>nama</td><td class="tipe">VARCHAR(100)</td><td></td></tr>
+      <tr><td>angkatan</td><td class="tipe">SMALLINT</td><td></td></tr>
+      <tr><td>kelas</td><td class="tipe">VARCHAR(5)</td><td></td></tr>
+      <tr class="aturan"><td colspan="3">CHECK (angkatan BETWEEN 2000 AND 2100)</td></tr>
+    </table>
+  </div>
+  <div class="sambung">
+    <span class="panah">&#9650;</span>
+    <span class="teks">1 : N</span>
+    <span class="panah">&#9660;</span>
+  </div>
+  <div class="tabel-er">
+    <div class="judul">krs</div>
+    <table>
+      <tr><td class="kunci">id</td><td class="tipe">SERIAL</td><td>PK</td></tr>
+      <tr><td>nim</td><td class="tipe">CHAR(9)</td><td>FK &rarr; mahasiswa.nim</td></tr>
+      <tr><td>kode</td><td class="tipe">VARCHAR(8)</td><td>FK &rarr; matkul.kode</td></tr>
+      <tr><td>semester</td><td class="tipe">SMALLINT</td><td></td></tr>
+      <tr><td>nilai</td><td class="tipe">CHAR(2)</td><td>NULL</td></tr>
+      <tr class="aturan"><td colspan="3">UNIQUE (nim, kode, semester)</td></tr>
+      <tr class="aturan"><td colspan="3">CHECK (semester BETWEEN 1 AND 14)</td></tr>
+      <tr class="aturan"><td colspan="3">INDEX idx_krs_nim &middot; INDEX idx_krs_semester</td></tr>
+    </table>
+  </div>
+  <div class="sambung">
+    <span class="panah">&#9650;</span>
+    <span class="teks">N : 1</span>
+    <span class="panah">&#9660;</span>
+  </div>
+  <div class="tabel-er">
+    <div class="judul">matkul</div>
+    <table>
+      <tr><td class="kunci">kode</td><td class="tipe">VARCHAR(8)</td><td>PK</td></tr>
+      <tr><td>nama</td><td class="tipe">VARCHAR(100)</td><td></td></tr>
+      <tr><td>sks</td><td class="tipe">SMALLINT</td><td></td></tr>
+      <tr class="aturan"><td colspan="3">CHECK (sks BETWEEN 1 AND 6)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="keterangan-er">
+FK krs.nim&nbsp; &rarr; mahasiswa.nim&nbsp; ON DELETE CASCADE<br>
+FK krs.kode &rarr; matkul.kode&nbsp; &nbsp; &nbsp; ON DELETE RESTRICT
+</div>
+
+<p>
+Tabel <code>krs</code> adalah tabel penghubung. Relasi mahasiswa ke KRS
+bersifat <em>one-to-many</em> dan memakai <code>CASCADE</code> karena KRS tidak
+berguna tanpa mahasiswanya. Relasi matkul ke KRS memakai
+<code>RESTRICT</code> supaya mata kuliah yang masih diambil tidak bisa dihapus.
+</p>
+
+<h3>2.2 Basis data <code>uts_paw_124140210</code> (Bagian 4 — tema UTS)</h3>
+
+<div class="vertikal">
+  <div class="tabel-er">
+    <div class="judul">kategori</div>
+    <table>
+      <tr><td class="kunci">id</td><td class="tipe">SERIAL</td><td>PK</td></tr>
+      <tr><td>nama</td><td class="tipe">VARCHAR(50)</td><td>UNIQUE</td></tr>
+    </table>
+  </div>
+  <div class="sambung">
+    <span class="panah">&#9650;</span>
+    <span class="teks">1 : N</span>
+    <span class="panah">&#9660;</span>
+  </div>
+  <div class="tabel-er">
+    <div class="judul">buku</div>
+    <table>
+      <tr><td class="kunci">id</td><td class="tipe">SERIAL</td><td>PK</td></tr>
+      <tr><td>judul</td><td class="tipe">VARCHAR(150)</td><td></td></tr>
+      <tr><td>penulis</td><td class="tipe">VARCHAR(100)</td><td></td></tr>
+      <tr><td>tahun</td><td class="tipe">INTEGER</td><td></td></tr>
+      <tr><td>status</td><td class="tipe">VARCHAR(20)</td><td></td></tr>
+      <tr><td>kategori_id</td><td class="tipe">INTEGER</td><td>FK &rarr; kategori.id</td></tr>
+      <tr><td>catatan</td><td class="tipe">TEXT</td><td>NULL</td></tr>
+      <tr class="aturan"><td colspan="3">UNIQUE (judul, penulis)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="keterangan-er">
+FK buku.kategori_id &rarr; kategori.id&nbsp; ON DELETE RESTRICT<br>
+status: dimiliki | sudah dibaca | sedang dibaca | ingin dibeli
+</div>
+
+<p>
+Kategori dipisah ke tabel sendiri karena satu kategori dipakai banyak buku.
+Kalau nama kategori ditulis langsung di tabel <code>buku</code>, terjadi
+duplikasi dan salah ketik yang sulit diperbaiki. <code>UNIQUE (judul, penulis)</code>
+mencegah buku yang sama masuk dua kali, tetapi masih mengizinkan dua buku
+berjudul sama dari penulis berbeda.
+</p>
+
+<h2>3. Tangkapan Layar Swagger <code>/docs</code></h2>
+
+<figure>
+  <img src="screenshots/docs-krs.png" alt="Swagger API KRS">
+  <figcaption>
+    Gambar 1. <code>http://127.0.0.1:8010/docs</code> — API KRS Pertemuan 12.
+    Terlihat lima endpoint <code>/matkul</code> (GET daftar, POST, GET detail,
+    PUT, DELETE) beserta skema <code>MatkulIn</code> dan <code>MatkulOut</code>.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/docs-uts.png" alt="Swagger API Rak Buku">
+  <figcaption>
+    Gambar 2. <code>http://127.0.0.1:8011/docs</code> — API studi kasus UTS
+    Rak Buku Pribadi. Endpoint dikelompokkan menjadi Beranda, Kategori, Buku,
+    dan Statistik.
+  </figcaption>
+</figure>
+
+<h2>4. Bukti Data Bertahan Setelah Server Restart</h2>
+
+<p>
+Ini adalah pembeda utama antara P11 dan P12. Pada P11 data disimpan di
+<code>matkul_list</code> (list Python), sehingga restart berarti kembali ke data
+awal. Berikut langkah yang saya lakukan pada API P12.
+</p>
+
+<h3>4.1 Kirim data baru lewat <code>POST /matkul</code></h3>
+
+<pre>POST http://127.0.0.1:8010/matkul
+{"kode":"IF501","nama":"Data Mining","sks":3,"deskripsi":"Penggalian data"}
+
+HTTP 201 Created
+{"kode":"IF501","nama":"Data Mining","sks":3,"deskripsi":"Penggalian data"}</pre>
+
+<h3>4.2 Matikan server, lalu periksa database tanpa server</h3>
+
+<pre>PS&gt; Stop-Process -Id &lt;pid port 8010&gt; -Force
+Server dimatikan
+
+PS&gt; psql -U postgres -h 127.0.0.1 -p 5433 -d krs_app_124140210 ^
+     -c "SELECT kode, nama, sks FROM matkul ORDER BY kode;"
+
+ kode  |           nama            | sks
+-------+---------------------------+-----
+ IF101 | Algoritma dan Pemrograman |   3
+ IF202 | Basis Data                |   3
+ IF301 | Pemrograman Web           |   3
+ IF402 | Keamanan Informasi        |   2
+ IF501 | Data Mining               |   3
+(5 rows)</pre>
+
+<p>
+Data <code>IF501</code> sudah ada di tabel walaupun proses Python sudah mati.
+Artinya <code>db.commit()</code> benar-benar mengirim data ke PostgreSQL.
+</p>
+
+<h3>4.3 Nyalakan server lagi, lalu baca lewat API</h3>
+
+<pre>PS&gt; python -m uvicorn main:app --host 127.0.0.1 --port 8010
+
+GET http://127.0.0.1:8010/matkul
+
+SETELAH RESTART: [
+  {"kode":"IF101","nama":"Algoritma dan Pemrograman","sks":3,...},
+  {"kode":"IF202","nama":"Basis Data","sks":3,...},
+  {"kode":"IF301","nama":"Pemrograman Web","sks":3,...},
+  {"kode":"IF402","nama":"Keamanan Informasi","sks":2,...},
+  {"kode":"IF501","nama":"Data Mining","sks":3,...}
+]</pre>
+
+<h3>4.4 Bukti bahwa <code>db.commit()</code> memang diperlukan</h3>
+
+<p>
+Skrip <code>starter/tanpa_commit.py</code> sama seperti <code>coba.py</code>,
+tetapi baris <code>db.commit()</code> dihapus. Dijalankan dua kali, lalu tabel
+diperiksa langsung:
+</p>
+
+<pre>PS&gt; python tanpa_commit.py
+db.add() dipanggil untuk IF406, TANPA commit
+Jumlah matkul di sesi ini: 13
+
+PS&gt; python tanpa_commit.py
+db.add() dipanggil untuk IF406, TANPA commit
+Jumlah matkul di sesi ini: 13
+
+PS&gt; psql -d krs_124140210 -c "SELECT kode, nama FROM matkul WHERE kode='IF406';"
+ kode | nama
+------+------
+(0 rows)</pre>
+
+<p>
+Angka 13 pada keluaran berasal dari sesi itu sendiri yang masih melihat objek
+<em>pending</em>. PostgreSQL tidak pernah menerima <code>IF406</code> karena
+tanpa <code>commit()</code> sesi ditutup dan perubahan dibatalkan.
+</p>
+
+<h2>5. Migrasi Alembic</h2>
+
+<h3>5.1 Riwayat migrasi API KRS</h3>
+
+<pre>$ python -m alembic history
+2123484d955b -&gt; 33b8634c638f (head), tambah kolom deskripsi
+&lt;base&gt; -&gt; 2123484d955b, buat tabel matkul
+
+$ python -m alembic current
+33b8634c638f (head)</pre>
+
+<p>
+Migrasi pertama membuat tabel <code>matkul</code> dengan tiga kolom. Migrasi
+kedua menambah kolom <code>deskripsi</code> bertipe <code>TEXT</code> dan
+<code>nullable=True</code>. Sifat <em>nullable</em> dipilih karena tabel sudah
+berisi data; kolom baru yang wajib diisi akan membuat migrasi gagal pada baris
+yang sudah ada.
+</p>
+
+<pre># alembic/versions/2123484d955b_buat_tabel_matkul.py
+def upgrade() -&gt; None:
+    op.create_table('matkul',
+    sa.Column('kode', sa.String(length=8), nullable=False),
+    sa.Column('nama', sa.String(length=100), nullable=False),
+    sa.Column('sks', sa.Integer(), nullable=False),
+    sa.PrimaryKeyConstraint('kode')
+    )
+
+# alembic/versions/33b8634c638f_tambah_kolom_deskripsi.py
+def upgrade() -&gt; None:
+    op.add_column('matkul', sa.Column('deskripsi', sa.Text(), nullable=True))</pre>
+
+<h3>5.2 Riwayat migrasi API UTS</h3>
+
+<pre>$ python -m alembic current
+46cd02277451 (head)
+
+$ psql -d uts_paw_124140210 -c "\dt"
+ Schema |      Name       | Type  |  Owner
+--------+-----------------+-------+----------
+ public | alembic_version | table | postgres
+ public | buku            | table | postgres
+ public | kategori        | table | postgres
+(3 rows)</pre>
+
+<h2>6. Hasil Pengujian</h2>
+
+<table>
+  <tr><th>Folder</th><th>Perintah</th><th style="width:120px">Hasil</th></tr>
+  <tr><td><code>pertemuan12/backend</code></td><td><code>python -m pytest -q</code></td><td>13 passed</td></tr>
+  <tr><td><code>pertemuan12/uts-backend</code></td><td><code>python -m pytest -q</code></td><td>9 passed</td></tr>
+  <tr><td><code>pertemuan12/uts-frontend</code></td><td><code>npm run build</code></td><td>43 modul, sukses</td></tr>
+  <tr><td><code>pertemuan11/backend</code></td><td><code>python -m pytest -q</code></td><td>23 passed</td></tr>
+</table>
+
+<p>Status HTTP yang terbukti pada API KRS:</p>
+
+<table>
+  <tr><th>Uji</th><th style="width:90px">Status</th><th>Keterangan</th></tr>
+  <tr><td><code>GET /</code></td><td>200</td><td><code>{"pesan": "Server FastAPI berjalan"}</code></td></tr>
+  <tr><td><code>GET /matkul</code></td><td>200</td><td>data dari PostgreSQL, urut kode</td></tr>
+  <tr><td><code>GET /matkul?sks=2</code></td><td>200</td><td>filter diterjemahkan jadi <code>WHERE</code></td></tr>
+  <tr><td><code>GET /matkul/IF999</code></td><td>404</td><td>kode tidak ditemukan</td></tr>
+  <tr><td><code>POST /matkul</code> valid</td><td>201</td><td>data baru tersimpan</td></tr>
+  <tr><td><code>POST /matkul</code> duplikat</td><td>409</td><td>kode sudah terdaftar</td></tr>
+  <tr><td><code>PUT /matkul/IF777</code></td><td>200</td><td>data berubah</td></tr>
+  <tr><td><code>DELETE /matkul/IF777</code></td><td>204</td><td>body kosong</td></tr>
+  <tr><td><code>POST /matkul</code> body salah</td><td>422</td><td>tiga field error sekaligus</td></tr>
+</table>
+
+<h2>7. Website UTS Memakai Basis Data</h2>
+
+<p>
+Website UTS sebelumnya membaca <code>public/data/koleksi.json</code> lalu
+menyimpannya di <code>localStorage</code>. Sekarang
+<code>KoleksiProvider</code> memanggil API setiap kali halaman dibuka, dan
+setiap perubahan (<code>tambah</code>, <code>ubah</code>, <code>hapus</code>)
+langsung dikirim ke server lalu daftar dimuat ulang dari basis data.
+</p>
+
+<figure>
+  <img src="screenshots/uts-koleksi.png" alt="Halaman koleksi UTS">
+  <figcaption>
+    Gambar 3. Halaman koleksi menampilkan 10 buku dalam 7 kategori. Angka ini
+    berasal dari <code>GET /buku</code> dan <code>GET /kategori</code>, bukan
+    dari <code>localStorage</code>.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/uts-validasi-422.png" alt="Validasi 422 di formulir">
+  <figcaption>
+    Gambar 4. Formulir tambah dikirim kosong. FastAPI membalas 422, lalu
+    <code>pesanError()</code> menggabungkan <code>detail</code> menjadi satu
+    kalimat yang ditampilkan di bawah formulir.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/uts-tambah.png" alt="Formulir tambah buku">
+  <figcaption>
+    Gambar 5. Formulir tambah buku. Pilihan kategori diambil dari
+    <code>GET /kategori</code>, bukan daftar tetap di kode.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/uts-statistik.png" alt="Halaman statistik UTS">
+  <figcaption>
+    Gambar 6. Halaman statistik. Total 10 buku di 7 kategori, sama dengan
+    <code>SELECT COUNT(*) FROM buku</code> dan endpoint <code>GET /statistik</code>.
+  </figcaption>
+</figure>
+
+<h3>7.1 Alur yang terbukti di browser</h3>
+
+<pre>{
+  "pesanGalat422": "judul: String should have at least 1 character;
+                    penulis: String should have at least 1 character;
+                    kategori_id: Input should be greater than or equal to 1",
+  "bukuBaruMunculDiKoleksi": true,
+  "setelahHapusMasihAda": false,
+  "permintaanTulis": [
+    "POST 422 http://127.0.0.1:8011/buku",
+    "POST 201 http://127.0.0.1:8011/buku",
+    "DELETE 204 http://127.0.0.1:8011/buku/12"
+  ]
+}</pre>
+
+<p>
+Tidak ada error JavaScript maupun pesan CORS. Satu-satunya pesan di console
+adalah log bawaan browser untuk respons 422 yang memang sengaja dipicu dengan
+mengirim formulir kosong.
+</p>
+
+<h2>8. Cara Menjalankan Ulang</h2>
+
+<pre># Bagian 1 — SQL manual
+createdb krs_124140210
+psql -d krs_124140210 -f pertemuan12/sql/schema.sql
+psql -d krs_124140210 -f pertemuan12/sql/seed.sql
+psql -d krs_124140210 -f pertemuan12/sql/query.sql
+
+# Bagian 3 — API KRS
+cd pertemuan12/backend
+cp .env.example .env          # sesuaikan DB_PORT / DB_PASSWORD
+pip install -r requirements.txt
+python -m alembic upgrade head
+python -m uvicorn main:app --port 8010
+
+# Bagian 4 — API + website UTS
+cd ../uts-backend
+cp .env.example .env
+pip install -r requirements.txt
+python -m alembic upgrade head
+python seed.py
+python -m uvicorn main:app --port 8011
+
+cd ../uts-frontend
+npm install
+npm run dev                   # http://localhost:5173</pre>
+
+<div class="catatan">
+<strong>Catatan lingkungan uji.</strong> PostgreSQL bawaan di laptop saya
+berjalan di port 5432, tetapi passwordnya tidak saya ketahui. Supaya tugas bisa
+dijalankan dan dibuktikan tanpa mengubah instalasi kuliah, saya membuat cluster
+PostgreSQL terpisah di port <strong>5433</strong> dengan autentikasi
+<code>trust</code>. Semua keluaran pada laporan ini berasal dari cluster
+tersebut. Kalau ingin memakai server 5432, cukup ubah <code>DB_PORT</code> dan
+<code>DB_PASSWORD</code> di <code>.env</code>; kode tidak perlu diubah.
+</div>
+
+<h2>9. Tautan</h2>
+
+<table>
+  <tr><th style="width:150px">Keterangan</th><th>Tautan</th></tr>
+  <tr><td>Repository</td><td><a href="https://github.com/zann06/Hadns-on-PAW">https://github.com/zann06/Hadns-on-PAW</a></td></tr>
+  <tr><td>Bagian 1</td><td><a href="https://github.com/zann06/Hadns-on-PAW/commit/47b11b6">commit 47b11b6</a></td></tr>
+  <tr><td>Bagian 2</td><td><a href="https://github.com/zann06/Hadns-on-PAW/commit/e361a3e">commit e361a3e</a></td></tr>
+  <tr><td>Bagian 3</td><td><a href="https://github.com/zann06/Hadns-on-PAW/commit/53a38bb">commit 53a38bb</a></td></tr>
+  <tr><td>Bagian 4 (API)</td><td><a href="https://github.com/zann06/Hadns-on-PAW/commit/3b5c794">commit 3b5c794</a></td></tr>
+  <tr><td>Bagian 4 (frontend)</td><td><a href="https://github.com/zann06/Hadns-on-PAW/commit/20e83a3">commit 20e83a3</a></td></tr>
+  <tr><td>Jawaban lengkap</td><td><a href="https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan12/JAWABAN.md">pertemuan12/JAWABAN.md</a></td></tr>
+  <tr><td>Bukti uji</td><td><a href="https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan12/docs/bukti-uji.md">pertemuan12/docs/bukti-uji.md</a></td></tr>
+  <tr><td>Website UTS asli</td><td><a href="https://github.com/zann06/uts-paw">https://github.com/zann06/uts-paw</a></td></tr>
+</table>
+
+</body>
+</html>
