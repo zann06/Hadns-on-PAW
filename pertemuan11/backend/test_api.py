@@ -28,8 +28,7 @@ def client():
 def test_beranda(client: TestClient):
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json()["status"] == "ok"
-    assert response.json()["docs"] == "/docs"
+    assert response.json() == {"pesan": "Server FastAPI berjalan"}
 
 
 def test_cors_origin_diizinkan(client: TestClient):

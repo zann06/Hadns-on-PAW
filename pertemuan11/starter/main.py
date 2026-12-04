@@ -23,9 +23,4 @@ app = FastAPI(
 @app.get("/", tags=["Beranda"])
 def beranda() -> dict[str, str]:
     """Endpoint beranda yang bisa di-Execute langsung dari /docs."""
-    return {
-        "pesan": "Selamat datang di API KRS PAW Pertemuan 11",
-        "status": "ok",
-        "docs": "/docs",
-        "redoc": "/redoc",
-    }
+    return {"pesan": "Server FastAPI berjalan"}

@@ -10,10 +10,7 @@ Dihasilkan dengan `python capture_evidence.py` saat backend berjalan di `http://
 
 ```json
 {
-  "pesan": "Selamat datang di API KRS PAW Pertemuan 11",
-  "status": "ok",
-  "docs": "/docs",
-  "redoc": "/redoc"
+  "pesan": "Server FastAPI berjalan"
 }
 ```
 
