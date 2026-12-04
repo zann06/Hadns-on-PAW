@@ -11,6 +11,7 @@ dan membuktikan peran `db.commit()`.
 | `models.py` | `class Matkul` → tabel `matkul` |
 | `coba.py` | Baca matkul SKS 3 urut nama, tambah `IF405`, baca ulang dari DB |
 | `tanpa_commit.py` | Sama, tetapi `db.commit()` dihapus untuk membuktikan data tidak tersimpan |
+| `requirements.txt` | Versi paket yang dipakai |
 | `.env.example` | Contoh isi `.env` (yang asli tidak di-commit) |
 
 ## Menjalankan
@@ -18,7 +19,7 @@ dan membuktikan peran `db.commit()`.
 ```bash
 cd pertemuan12/starter
 cp .env.example .env      # sesuaikan DB_PORT/DB_PASSWORD/DB_NAME
-pip install sqlalchemy psycopg2-binary python-dotenv
+pip install -r requirements.txt
 
 python coba.py
 python tanpa_commit.py

@@ -41,7 +41,7 @@ psql -d krs_124140210 -f sql/query.sql
 ```bash
 cd starter
 cp .env.example .env      # sesuaikan DB_PORT, DB_PASSWORD, DB_NAME
-pip install sqlalchemy psycopg2-binary python-dotenv
+pip install -r requirements.txt
 python coba.py
 python tanpa_commit.py
 ```
