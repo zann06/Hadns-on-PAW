@@ -50,5 +50,8 @@ Batas bawaan `limit` adalah **5 + A**. NIM `124140210` berakhiran `0`, sehingga
 ## Pengujian
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
+
+Tes mencakup beranda, CORS, limit bawaan, filter SKS, detail 404, POST 201/409,
+validasi 422, PUT 200/404, DELETE 204/404, dan kelengkapan OpenAPI.
