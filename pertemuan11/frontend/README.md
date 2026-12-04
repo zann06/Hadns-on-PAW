@@ -41,7 +41,6 @@ pada tugas Bagian 4 nomor 4.
 ```
 frontend/
 ├── app/
-│   ├── globals.css      # tema halaman
 │   ├── layout.tsx       # layout root
 │   ├── page.tsx         # beranda
 │   └── krs/page.tsx     # halaman KRS + formulir + tabel
@@ -50,3 +49,6 @@ frontend/
 ├── package.json
 └── tsconfig.json
 ```
+
+Tidak ada file CSS tambahan. Tampilan memakai style bawaan browser supaya
+fokus tugas tetap pada FastAPI dan alur request/response, bukan desain.

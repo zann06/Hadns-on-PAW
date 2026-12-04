@@ -17,7 +17,7 @@ Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
 
 | Bagian | Commit | Perubahan utama |
 |---|---|---|
-| 1.1–1.2 | [`6df8d97`](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97) | Server FastAPI pertama + endpoint beranda |
+| 1.1–1.2 | [`6df8d97`](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97), [`8fd148a`](https://github.com/zann06/Hadns-on-PAW/commit/8fd148a) | Server FastAPI pertama + respons beranda final |
 | 1.3–1.4 | [`15cff17`](https://github.com/zann06/Hadns-on-PAW/commit/15cff17) | `CORSMiddleware` untuk `http://localhost:3000` |
 | 2.1–2.4 | [`44f8e99`](https://github.com/zann06/Hadns-on-PAW/commit/44f8e99) | TODO 1, TODO 2, dan `GET /halo/{nama}` |
 | 3.1–3.4 | [`682e18c`](https://github.com/zann06/Hadns-on-PAW/commit/682e18c) | `MatkulIn`/`MatkulOut`, POST 201/409, PUT 404 |
@@ -33,7 +33,7 @@ Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
 Kode server pertama ada di
 [`pertemuan11/starter/main.py`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/starter/main.py).
 Isinya membuat objek `FastAPI` lalu satu endpoint `GET /` yang mengembalikan
-JSON sapaan, status, dan tautan dokumentasi.
+JSON `{"pesan": "Server FastAPI berjalan"}`.
 
 Perintah menjalankannya:
 
@@ -52,7 +52,7 @@ INFO:     Started reloader process
 INFO:     Application startup complete.
 ```
 
-**Commit:** [`6df8d97` — server FastAPI pertama](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97)
+**Commit:** [`6df8d97` — server pertama](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97), [`8fd148a` — respons beranda disamakan dengan modul](https://github.com/zann06/Hadns-on-PAW/commit/8fd148a)
 
 ## 2. Buka `/` dan `/docs`, lalu coba Execute pada endpoint beranda
 
@@ -60,10 +60,7 @@ INFO:     Application startup complete.
 
 ```json
 {
-  "pesan": "Selamat datang di API KRS PAW Pertemuan 11",
-  "status": "ok",
-  "docs": "/docs",
-  "redoc": "/redoc"
+  "pesan": "Server FastAPI berjalan"
 }
 ```
 
@@ -78,7 +75,7 @@ lalu **Execute**, dan Swagger menampilkan:
 Artinya server berjalan, routing bekerja, dan dokumentasi interaktif bisa
 digunakan tanpa menulis dokumentasi manual.
 
-**Commit:** [`6df8d97` — endpoint beranda](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97)
+**Commit:** [`6df8d97` — endpoint beranda](https://github.com/zann06/Hadns-on-PAW/commit/6df8d97), [`8fd148a` — respons final](https://github.com/zann06/Hadns-on-PAW/commit/8fd148a)
 
 ## 3. Pasang CORS untuk `http://localhost:3000`
 
@@ -494,9 +491,9 @@ Indonesia, tetapi tetap menyertakan `msg` asli dari FastAPI.
 Contoh hasil di UI saat `kode=IF`, `nama=A`, `sks=0`:
 
 ```text
-#kode-error  → Teks terlalu pendek: String should have at least 5 characters
-#nama-error  → Teks terlalu pendek: String should have at least 3 characters
-#sks-error   → Nilai terlalu kecil: Input should be greater than or equal to 1
+#kode-error  → Error kode: Teks terlalu pendek: String should have at least 5 characters
+#nama-error  → Error nama: Teks terlalu pendek: String should have at least 3 characters
+#sks-error   → Error SKS: Nilai terlalu kecil: Input should be greater than or equal to 1
 ```
 
 Tangkapan layar:

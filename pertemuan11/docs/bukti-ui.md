@@ -19,9 +19,9 @@ Diambil langsung dari `detail[].msg` respons FastAPI, lalu dipetakan berdasarkan
 `detail[].loc`:
 
 ```text
-#kode-error  → Teks terlalu pendek: String should have at least 5 characters
-#nama-error  → Teks terlalu pendek: String should have at least 3 characters
-#sks-error   → Nilai terlalu kecil: Input should be greater than or equal to 1
+#kode-error  → Error kode: Teks terlalu pendek: String should have at least 5 characters
+#nama-error  → Error nama: Teks terlalu pendek: String should have at least 3 characters
+#sks-error   → Error SKS: Nilai terlalu kecil: Input should be greater than or equal to 1
 ```
 
 Notifikasi umum di atas formulir:

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   API_URL,
@@ -77,10 +77,7 @@ export default function HalamanKRS() {
     void muatData();
   }, [muatData]);
 
-  const totalSks = useMemo(
-    () => daftar.reduce((total, item) => total + item.sks, 0),
-    [daftar],
-  );
+  const totalSks = daftar.reduce((total, item) => total + item.sks, 0);
 
   function ubahField(field: FieldName, value: string) {
     setForm((sebelumnya) => ({ ...sebelumnya, [field]: value }));
@@ -108,7 +105,6 @@ export default function HalamanKRS() {
       kind: "info",
       text: `Mode ubah ${item.kode}. Ubah data lalu klik Simpan Perubahan.`,
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function kirimForm(event: React.FormEvent<HTMLFormElement>) {
@@ -240,288 +236,184 @@ export default function HalamanKRS() {
   }
 
   return (
-    <main className="shell">
-      <header className="site-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">KRS</span>
-          <span className="brand-copy">
-            <strong>PAW · Pertemuan 11</strong>
-            <span>FastAPI × Next.js</span>
-          </span>
-        </Link>
-
-        <nav className="header-nav" aria-label="Navigasi utama">
-          <Link className="header-link" href="/">
-            Beranda
-          </Link>
-          <a
-            className="header-link"
-            href={`${API_URL}/docs`}
-            target="_blank"
-            rel="noreferrer"
-          >
+    <main>
+      <header>
+        <h1>KRS — PAW Pertemuan 11</h1>
+        <nav>
+          <Link href="/">Beranda</Link>
+          {" | "}
+          <a href={`${API_URL}/docs`} target="_blank" rel="noreferrer">
             Swagger /docs
           </a>
         </nav>
       </header>
 
-      <div className="page-head">
-        <div>
-          <p className="eyebrow">Pertemuan 11 · FastAPI</p>
-          <h1>Kartu Rencana Studi</h1>
+      <hr />
+
+      <h2>Kartu Rencana Studi</h2>
+      <p>API: {API_URL}</p>
+      <p>Data masih disimpan di list Python (in-memory).</p>
+
+      <section>
+        <h3>{kodeEdit ? "Ubah Matkul" : "Tambah Matkul"}</h3>
+        <p>
+          {kodeEdit
+            ? "Kode tidak diubah; hanya nama dan SKS yang diperbarui."
+            : "Isi kode, nama, dan SKS. Kode harus unik."}
+        </p>
+
+        {notice && <p role="status">{notice.text}</p>}
+
+        <form onSubmit={kirimForm} noValidate>
           <p>
-            Halaman ini memanggil API FastAPI di <code>{API_URL}</code>.
-            Tambah, ubah, dan hapus matkul; pesan validasi 422 dari backend
-            ditampilkan tepat di bawah kolom yang bermasalah.
+            <label htmlFor="kode">Kode Matkul: </label>
+            <input
+              id="kode"
+              type="text"
+              value={form.kode}
+              onChange={(event) => ubahField("kode", event.target.value)}
+              placeholder="IF101"
+              autoComplete="off"
+              aria-invalid={Boolean(fieldErrors.kode)}
+              aria-describedby={fieldErrors.kode ? "kode-error" : undefined}
+            />
           </p>
-        </div>
-        <div className="api-pill" title="Alamat API yang dipanggil browser">
-          <span className="api-dot" />
-          API: {API_URL}
-        </div>
-      </div>
-
-      <div className="workspace">
-        <section className="panel form-panel" aria-labelledby="form-title">
-          <div className="panel-head">
-            <div>
-              <h2 id="form-title">
-                {kodeEdit ? "Ubah Matkul" : "Tambah Matkul"}
-              </h2>
-              <p>
-                {kodeEdit
-                  ? "Kode tidak diubah; hanya nama dan SKS yang diperbarui."
-                  : "Isi kode, nama, dan SKS. Kode harus unik."}
-              </p>
-            </div>
-            <span className="mode-badge">{kodeEdit ? "PUT" : "POST"}</span>
-          </div>
-
-          {notice && (
-            <div className={`alert alert-${notice.kind}`} role="status">
-              {notice.text}
-            </div>
+          {fieldErrors.kode && (
+            <p id="kode-error" role="alert">
+              Error kode: {fieldErrors.kode}
+            </p>
           )}
 
-          <form className="form-grid" onSubmit={kirimForm} noValidate>
-            <div className="field">
-              <label htmlFor="kode">
-                Kode Matkul <span>contoh: IF101</span>
-              </label>
-              <input
-                id="kode"
-                className="input"
-                type="text"
-                value={form.kode}
-                onChange={(event) => ubahField("kode", event.target.value)}
-                placeholder="IF101"
-                autoComplete="off"
-                aria-invalid={Boolean(fieldErrors.kode)}
-                aria-describedby={fieldErrors.kode ? "kode-error" : undefined}
-              />
-              {fieldErrors.kode && (
-                <p className="field-error" id="kode-error">
-                  {fieldErrors.kode}
-                </p>
-              )}
-            </div>
-
-            <div className="field">
-              <label htmlFor="nama">
-                Nama Matkul <span>3–100 karakter</span>
-              </label>
-              <input
-                id="nama"
-                className="input"
-                type="text"
-                value={form.nama}
-                onChange={(event) => ubahField("nama", event.target.value)}
-                placeholder="Pemrograman Web"
-                autoComplete="off"
-                aria-invalid={Boolean(fieldErrors.nama)}
-                aria-describedby={fieldErrors.nama ? "nama-error" : undefined}
-              />
-              {fieldErrors.nama && (
-                <p className="field-error" id="nama-error">
-                  {fieldErrors.nama}
-                </p>
-              )}
-            </div>
-
-            <div className="field">
-              <label htmlFor="sks">
-                SKS <span>1–6</span>
-              </label>
-              <input
-                id="sks"
-                className="input"
-                type="number"
-                inputMode="numeric"
-                value={form.sks}
-                onChange={(event) => ubahField("sks", event.target.value)}
-                placeholder="3"
-                aria-invalid={Boolean(fieldErrors.sks)}
-                aria-describedby={fieldErrors.sks ? "sks-error" : undefined}
-              />
-              {fieldErrors.sks && (
-                <p className="field-error" id="sks-error">
-                  {fieldErrors.sks}
-                </p>
-              )}
-            </div>
-
-            <div className="form-actions">
-              <button
-                className="btn btn-primary"
-                type="submit"
-                disabled={mengirim}
-              >
-                {mengirim
-                  ? "Menyimpan..."
-                  : kodeEdit
-                    ? "Simpan Perubahan"
-                    : "Tambah Matkul"}
-              </button>
-              {kodeEdit && (
-                <button
-                  className="btn btn-ghost"
-                  type="button"
-                  onClick={resetForm}
-                >
-                  Batal
-                </button>
-              )}
-            </div>
-          </form>
-
-          <p className="note">
-            <span aria-hidden="true">ℹ</span>
-            <span>
-              <strong>Catatan:</strong> formulir memakai <code>noValidate</code>{" "}
-              supaya data tetap dikirim ke FastAPI dan pesan dari{" "}
-              <code>detail[].msg</code> (respons 422) bisa ditampilkan di dekat
-              kolom.
-            </span>
+          <p>
+            <label htmlFor="nama">Nama Matkul: </label>
+            <input
+              id="nama"
+              type="text"
+              value={form.nama}
+              onChange={(event) => ubahField("nama", event.target.value)}
+              placeholder="Pemrograman Web"
+              autoComplete="off"
+              aria-invalid={Boolean(fieldErrors.nama)}
+              aria-describedby={fieldErrors.nama ? "nama-error" : undefined}
+            />
           </p>
-        </section>
-
-        <section className="panel table-panel" aria-labelledby="daftar-title">
-          <div className="table-panel-head">
-            <div>
-              <h2 id="daftar-title">Daftar Matkul</h2>
-              <p>Data dari GET /matkul?limit=100 (in-memory).</p>
-            </div>
-            <div className="table-tools">
-              <span className="chip">{daftar.length} matkul</span>
-              <span className="chip">{totalSks} SKS</span>
-              <button
-                className="btn btn-ghost btn-small"
-                type="button"
-                onClick={() => void muatData()}
-                disabled={memuat}
-              >
-                Muat ulang
-              </button>
-            </div>
-          </div>
-
-          {errorMuat ? (
-            <div className="empty-state">
-              <strong>Gagal memuat data</strong>
-              <p>{errorMuat}</p>
-              <p>
-                Pastikan backend berjalan di <code>{API_URL}</code>.
-              </p>
-              <button
-                className="btn btn-primary btn-small"
-                type="button"
-                onClick={() => void muatData()}
-                style={{ marginTop: 14 }}
-              >
-                Coba lagi
-              </button>
-            </div>
-          ) : memuat ? (
-            <div className="loading-state">
-              <span className="spinner" aria-hidden="true" />
-              Memuat data dari API...
-            </div>
-          ) : daftar.length === 0 ? (
-            <div className="empty-state">
-              <strong>Belum ada matkul</strong>
-              <p>Tambahkan matkul pertama lewat formulir di samping.</p>
-            </div>
-          ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Kode</th>
-                    <th>Nama Matkul</th>
-                    <th>SKS</th>
-                    <th style={{ textAlign: "right" }}>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {daftar.map((item) => (
-                    <tr key={item.kode}>
-                      <td>
-                        <span className="kode">{item.kode}</span>
-                      </td>
-                      <td className="matkul-name">{item.nama}</td>
-                      <td>
-                        <span className="sks-badge">{item.sks}</span>
-                      </td>
-                      <td>
-                        <div className="row-actions">
-                          <button
-                            className="btn btn-ghost btn-small"
-                            type="button"
-                            onClick={() => mulaiEdit(item)}
-                          >
-                            Ubah
-                          </button>
-                          <button
-                            className="btn btn-danger btn-small"
-                            type="button"
-                            onClick={() => void hapusMatkul(item)}
-                          >
-                            Hapus
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          {fieldErrors.nama && (
+            <p id="nama-error" role="alert">
+              Error nama: {fieldErrors.nama}
+            </p>
           )}
 
-          <div className="table-footer">
-            <span>
-              Data in-memory: hilang saat server dimatikan (P12 → PostgreSQL).
-            </span>
-            <a
-              className="header-link"
-              href={`${API_URL}/docs`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Buka /docs →
-            </a>
-          </div>
-        </section>
-      </div>
+          <p>
+            <label htmlFor="sks">SKS: </label>
+            <input
+              id="sks"
+              type="number"
+              inputMode="numeric"
+              value={form.sks}
+              onChange={(event) => ubahField("sks", event.target.value)}
+              placeholder="3"
+              aria-invalid={Boolean(fieldErrors.sks)}
+              aria-describedby={fieldErrors.sks ? "sks-error" : undefined}
+            />
+          </p>
+          {fieldErrors.sks && (
+            <p id="sks-error" role="alert">
+              Error SKS: {fieldErrors.sks}
+            </p>
+          )}
 
-      <footer className="footer">
-        <span>Farid Rizky Fauzan · 124140210 · PAW RA · Pertemuan 11</span>
-        <a
-          href="https://github.com/zann06/Hadns-on-PAW"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Repository latihan
-        </a>
+          <p>
+            <button type="submit" disabled={mengirim}>
+              {mengirim
+                ? "Menyimpan..."
+                : kodeEdit
+                  ? "Simpan Perubahan"
+                  : "Tambah Matkul"}
+            </button>
+            {kodeEdit && (
+              <button type="button" onClick={resetForm}>
+                Batal
+              </button>
+            )}
+          </p>
+        </form>
+
+        <p>
+          Catatan: formulir memakai <code>noValidate</code> supaya data tetap
+          dikirim ke FastAPI dan pesan dari <code>detail[].msg</code> (respons
+          422) bisa ditampilkan di dekat kolom.
+        </p>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>Daftar Matkul</h3>
+        <p>
+          {daftar.length} matkul, total {totalSks} SKS.
+        </p>
+        <p>
+          <button
+            type="button"
+            onClick={() => void muatData()}
+            disabled={memuat}
+          >
+            Muat ulang
+          </button>
+        </p>
+
+        {errorMuat ? (
+          <div>
+            <p>Gagal memuat data: {errorMuat}</p>
+            <p>
+              Pastikan backend berjalan di <code>{API_URL}</code>.
+            </p>
+            <button type="button" onClick={() => void muatData()}>
+              Coba lagi
+            </button>
+          </div>
+        ) : memuat ? (
+          <p>Memuat data...</p>
+        ) : daftar.length === 0 ? (
+          <p>Belum ada matkul.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Nama Matkul</th>
+                <th>SKS</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {daftar.map((item) => (
+                <tr key={item.kode}>
+                  <td>{item.kode}</td>
+                  <td>{item.nama}</td>
+                  <td>{item.sks}</td>
+                  <td>
+                    <button type="button" onClick={() => mulaiEdit(item)}>
+                      Ubah
+                    </button>{" "}
+                    <button type="button" onClick={() => void hapusMatkul(item)}>
+                      Hapus
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <hr />
+
+      <footer>
+        <p>Farid Rizky Fauzan — 124140210 — PAW RA</p>
+        <p>
+          Data in-memory: hilang saat server dimatikan (P12 → PostgreSQL).
+        </p>
       </footer>
     </main>
   );
