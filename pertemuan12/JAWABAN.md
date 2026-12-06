@@ -35,7 +35,7 @@ Semua query SQL dari Tingkat 1 dan 2 dikumpulkan di satu berkas,
 
 | Bagian | Commit | Perubahan utama |
 |---|---|---|
-| 1.1–1.5 | [`47b11b6`](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6) | `schema.sql`, `seed.sql`, dan seluruh query di `query.sql` |
+| 1.1–1.5 | [`2b30a13`](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13) | `schema.sql`, `seed.sql`, dan seluruh query di `query.sql` |
 | 2.1–2.4 | [`e361a3e`](https://github.com/zann06/Hadns-on-PAW/commit/e361a3e) | `database.py`, `models.py`, `coba.py`, `tanpa_commit.py` |
 | 3.1–3.4 | [`53a38bb`](https://github.com/zann06/Hadns-on-PAW/commit/53a38bb) | Dua migrasi Alembic + API CRUD `matkul` dari PostgreSQL |
 | 4.1–4.3 | [`3b5c794`](https://github.com/zann06/Hadns-on-PAW/commit/3b5c794) | API Rak Buku Pribadi (kategori + buku + statistik) |
@@ -111,7 +111,7 @@ Artinya 5 mahasiswa, 12 matkul, dan 12 baris KRS berhasil masuk. Query
 penghitungnya saya taruh di bagian awal
 [`query.sql`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan12/sql/query.sql).
 
-**Commit:** [`47b11b6` — skema, seed, dan query](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`2b30a13` — skema, seed, dan query](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13)
 
 ## 1.2 Menambahkan diri sendiri sebagai mahasiswa lalu mengambil lima matkul
 
@@ -150,7 +150,7 @@ Hasil query pengecekan:
 
 Jumlah baris berubah dari 5 → 6 mahasiswa dan 12 → 17 baris KRS.
 
-**Commit:** [`47b11b6` — insert diri sendiri + 5 matkul](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`2b30a13` — insert diri sendiri + 5 matkul](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13)
 
 ## 1.3 Tanya data: mata kuliah ber-SKS 3 urut nama, lalu UPDATE SKS
 
@@ -248,7 +248,7 @@ dijalankan berulang kali tanpa membuat total SKS terus bertambah.
 (1 row)
 ```
 
-**Commit:** [`47b11b6` — SELECT sks 3 + UPDATE](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`2b30a13` — SELECT sks 3 + UPDATE](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13)
 
 ## 1.4 KRS lengkap: JOIN tiga tabel untuk semester 3
 
@@ -275,7 +275,7 @@ mahasiswa ada di `mahasiswa`, nama matkul dan SKS ada di `matkul`, sedangkan
 `krs` hanya menyimpan `nim` dan `kode`. Tanpa JOIN, hasilnya hanya berisi kode
 tanpa keterangan. Hasilnya 17 baris, termasuk lima baris milik NIM saya.
 
-**Commit:** [`47b11b6` — query JOIN](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`2b30a13` — query JOIN](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13)
 
 ## 1.5 Rekap: total SKS per mahasiswa dengan GROUP BY dan HAVING di atas 7
 
@@ -315,7 +315,7 @@ Bunga Lestari dan Dewi Anggraini tidak muncul karena total SKS-nya hanya 6,
 tidak lebih besar dari 7. Baris NIM saya muncul paling atas dengan total 15 SKS
 karena lima mata kuliah yang saya ambil semuanya ber-SKS 3.
 
-**Commit:** [`47b11b6` — GROUP BY + HAVING](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`2b30a13` — GROUP BY + HAVING](https://github.com/zann06/Hadns-on-PAW/commit/2b30a13)
 
 ---
 
