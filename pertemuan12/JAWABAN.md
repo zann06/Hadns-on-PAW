@@ -10,14 +10,32 @@
 | **Repository** | <https://github.com/zann06/Hadns-on-PAW> |
 | **Folder tugas** | `pertemuan12/` |
 
-Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
-`GET /matkul` adalah **5 + A = 10** data.
+Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Digit kedua
+dari belakang adalah **1**, sehingga **B = 1**. Keduanya dipakai di dua tempat:
+batas bawaan `GET /matkul` adalah **5 + A = 10** data, jumlah mata kuliah yang
+saya ambil adalah **3 + (A mod 3) = 3 + 2 = 5**, dan batas `HAVING` adalah
+**6 + B = 7**.
+
+## Peta Cakupan Soal
+
+| Soal di lembar | Judul soal | Bagian di dokumen ini |
+|---|---|---|
+| 1.1 | Data diri | [1.1](#11-membuat-basis-data-krs_124140210-menjalankan-schemasql-dan-seedsql) dan [1.2](#12-menambahkan-diri-sendiri-sebagai-mahasiswa-lalu-mengambil-lima-matkul) |
+| 1.2 | Tanya data | [1.3](#13-tanya-data-mata-kuliah-ber-sks-3-urut-nama-lalu-update-sks) |
+| 2.1 | KRS lengkap | [1.4](#14-krs-lengkap-join-tiga-tabel-untuk-semester-3) |
+| 2.2 | Rekap | [1.5](#15-rekap-total-sks-per-mahasiswa-dengan-group-by-dan-having-di-atas-7) |
+| 3.1 | Sambung API | [3.1](#31-inisialisasi-alembic-dan-mengarahkannya-ke-model-sendiri) sampai [3.4](#34-api-crud-matkul-dari-postgresql-dan-bukti-data-bertahan-setelah-restart) |
+| 3.2 | Bukti permanen | [3.4](#34-api-crud-matkul-dari-postgresql-dan-bukti-data-bertahan-setelah-restart) |
+| 4 | Migrasi | [3.3](#33-migrasi-kedua-menambah-kolom-deskripsi) |
+
+Semua query SQL dari Tingkat 1 dan 2 dikumpulkan di satu berkas,
+[`pertemuan12/sql/query.sql`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan12/sql/query.sql).
 
 ## Ringkasan Commit
 
 | Bagian | Commit | Perubahan utama |
 |---|---|---|
-| 1.1–1.4 | [`47b11b6`](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6) | `schema.sql`, `seed.sql`, dan seluruh query di `query.sql` |
+| 1.1–1.5 | [`47b11b6`](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6) | `schema.sql`, `seed.sql`, dan seluruh query di `query.sql` |
 | 2.1–2.4 | [`e361a3e`](https://github.com/zann06/Hadns-on-PAW/commit/e361a3e) | `database.py`, `models.py`, `coba.py`, `tanpa_commit.py` |
 | 3.1–3.4 | [`53a38bb`](https://github.com/zann06/Hadns-on-PAW/commit/53a38bb) | Dua migrasi Alembic + API CRUD `matkul` dari PostgreSQL |
 | 4.1–4.3 | [`3b5c794`](https://github.com/zann06/Hadns-on-PAW/commit/3b5c794) | API Rak Buku Pribadi (kategori + buku + statistik) |
@@ -95,11 +113,13 @@ penghitungnya saya taruh di bagian awal
 
 **Commit:** [`47b11b6` — skema, seed, dan query](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
 
-## 1.2 Menambahkan diri sendiri sebagai mahasiswa lalu mengambil tiga matkul
+## 1.2 Menambahkan diri sendiri sebagai mahasiswa lalu mengambil lima matkul
 
-Saya menambah satu baris di `mahasiswa` dengan NIM sendiri, lalu tiga baris di
-`krs` untuk semester 3. Keduanya memakai `ON CONFLICT DO NOTHING` supaya berkas
-`query.sql` aman dijalankan berulang kali tanpa error duplikat.
+Soal 1.1 meminta **3 + (A mod 3)** mata kuliah. Karena A = 5, hasilnya
+3 + (5 mod 3) = 3 + 2 = **5 mata kuliah**. Saya menambah satu baris di
+`mahasiswa` dengan NIM sendiri, lalu lima baris di `krs` untuk semester 3.
+Keduanya memakai `ON CONFLICT DO NOTHING` supaya berkas `query.sql` aman
+dijalankan berulang kali tanpa error duplikat.
 
 ```sql
 INSERT INTO mahasiswa (nim, nama, angkatan, kelas)
@@ -109,7 +129,9 @@ ON CONFLICT (nim) DO NOTHING;
 INSERT INTO krs (nim, kode, semester, nilai) VALUES
     ('124140210', 'IF301', 3, NULL),
     ('124140210', 'IF302', 3, NULL),
-    ('124140210', 'IF303', 3, NULL)
+    ('124140210', 'IF303', 3, NULL),
+    ('124140210', 'IF201', 3, NULL),
+    ('124140210', 'IF202', 3, NULL)
 ON CONFLICT (nim, kode, semester) DO NOTHING;
 ```
 
@@ -118,17 +140,119 @@ Hasil query pengecekan:
 ```text
     nim    |        nama        | kode  |    mata_kuliah    | sks | semester
 -----------+--------------------+-------+-------------------+-----+----------
+ 124140210 | Farid Rizky Fauzan | IF201 | Struktur Data     |   3 |        3
+ 124140210 | Farid Rizky Fauzan | IF202 | Basis Data        |   3 |        3
  124140210 | Farid Rizky Fauzan | IF301 | Pemrograman Web   |   3 |        3
  124140210 | Farid Rizky Fauzan | IF302 | Jaringan Komputer |   3 |        3
  124140210 | Farid Rizky Fauzan | IF303 | Kecerdasan Buatan |   3 |        3
-(3 rows)
+(5 rows)
 ```
 
-Jumlah baris berubah dari 5 → 6 mahasiswa dan 12 → 15 baris KRS.
+Jumlah baris berubah dari 5 → 6 mahasiswa dan 12 → 17 baris KRS.
 
-**Commit:** [`47b11b6` — insert diri sendiri + 3 matkul](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+**Commit:** [`47b11b6` — insert diri sendiri + 5 matkul](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
 
-## 1.3 Query JOIN tiga tabel untuk menampilkan KRS semester 3
+## 1.3 Tanya data: mata kuliah ber-SKS 3 urut nama, lalu UPDATE SKS
+
+Soal 1.2 meminta dua hal: menampilkan mata kuliah ber-SKS 3 urut nama, lalu
+mengubah SKS satu mata kuliah pilihan dengan `UPDATE ... WHERE` disertai
+`SELECT` sebelum dan sesudah.
+
+**a) Mata kuliah ber-SKS 3, urut nama**
+
+```sql
+SELECT kode, nama, sks
+FROM matkul
+WHERE sks = 3
+ORDER BY nama;
+```
+
+```text
+ kode  |           nama            | sks
+-------+---------------------------+-----
+ IF101 | Algoritma dan Pemrograman |   3
+ IF202 | Basis Data                |   3
+ IF302 | Jaringan Komputer         |   3
+ IF303 | Kecerdasan Buatan         |   3
+ IF102 | Pemrograman Dasar         |   3
+ IF301 | Pemrograman Web           |   3
+ IF401 | Rekayasa Perangkat Lunak  |   3
+ IF203 | Sistem Operasi            |   3
+ IF201 | Struktur Data             |   3
+(9 rows)
+```
+
+`WHERE sks = 3` menyaring baris sebelum diurutkan, sedangkan `ORDER BY nama`
+mengurutkan berdasarkan abjad nama mata kuliah. Urutan `kode` tidak dipakai
+karena hasilnya akan berbeda dari urutan nama.
+
+**b) `SELECT` sebelum `UPDATE`**
+
+Mata kuliah yang saya pilih adalah `IF404` (Interaksi Manusia dan Komputer)
+yang semula ber-SKS 2.
+
+```sql
+SELECT kode, nama, sks
+FROM matkul
+WHERE kode = 'IF404';
+```
+
+```text
+ kode  |              nama              | sks
+-------+--------------------------------+-----
+ IF404 | Interaksi Manusia dan Komputer |   2
+(1 row)
+```
+
+**c) `UPDATE` dengan `WHERE`**
+
+```sql
+UPDATE matkul
+SET sks = 3
+WHERE kode = 'IF404';
+```
+
+```text
+UPDATE 1
+```
+
+**d) `SELECT` sesudah `UPDATE`**
+
+```sql
+SELECT kode, nama, sks
+FROM matkul
+WHERE kode = 'IF404';
+```
+
+```text
+ kode  |              nama              | sks
+-------+--------------------------------+-----
+ IF404 | Interaksi Manusia dan Komputer |   3
+(1 row)
+```
+
+`WHERE kode = 'IF404'` wajib ada. Tanpa `WHERE`, perintah `UPDATE` akan
+mengubah SKS **semua** baris di tabel `matkul`, bukan hanya satu mata kuliah
+yang dipilih. Angka `UPDATE 1` menegaskan hanya satu baris yang terkena.
+
+**e) Dikembalikan ke 2 SKS**
+
+Setelah bukti diambil, `IF404` saya kembalikan ke 2 SKS. Tujuannya agar data
+seed tetap sama saat Soal 2.1 dan 2.2 dijalankan, dan agar `query.sql` aman
+dijalankan berulang kali tanpa membuat total SKS terus bertambah.
+
+```text
+ kode  |              nama              | sks
+-------+--------------------------------+-----
+ IF404 | Interaksi Manusia dan Komputer |   2
+(1 row)
+```
+
+**Commit:** [`47b11b6` — SELECT sks 3 + UPDATE](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
+
+## 1.4 KRS lengkap: JOIN tiga tabel untuk semester 3
+
+Soal 2.1 meminta nama mahasiswa, nama mata kuliah, dan SKS untuk semester 3.
 
 ```sql
 SELECT
@@ -149,11 +273,14 @@ ORDER BY m.nim, k.kode;
 `JOIN` dipakai karena data yang dibutuhkan tersebar di tiga tabel: nama
 mahasiswa ada di `mahasiswa`, nama matkul dan SKS ada di `matkul`, sedangkan
 `krs` hanya menyimpan `nim` dan `kode`. Tanpa JOIN, hasilnya hanya berisi kode
-tanpa keterangan. Hasilnya 15 baris, termasuk tiga baris milik NIM saya.
+tanpa keterangan. Hasilnya 17 baris, termasuk lima baris milik NIM saya.
 
 **Commit:** [`47b11b6` — query JOIN](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
 
-## 1.4 Total SKS per mahasiswa dengan GROUP BY dan HAVING lebih dari 6
+## 1.5 Rekap: total SKS per mahasiswa dengan GROUP BY dan HAVING di atas 7
+
+Soal 2.2 meminta total SKS setiap mahasiswa, lalu hanya yang totalnya **di atas
+6 + B**. Karena B = 1, batasnya menjadi **> 7**.
 
 ```sql
 SELECT
@@ -165,27 +292,28 @@ FROM krs k
 JOIN mahasiswa m ON m.nim  = k.nim
 JOIN matkul mk   ON mk.kode = k.kode
 GROUP BY m.nim, m.nama
-HAVING SUM(mk.sks) > 6
+HAVING SUM(mk.sks) > 7
 ORDER BY total_sks DESC, m.nim;
 ```
 
 `GROUP BY` mengelompokkan baris per mahasiswa, `SUM(mk.sks)` menjumlahkan SKS,
-lalu `HAVING` menyaring kelompok yang totalnya lebih dari 6. `HAVING` dipakai,
+lalu `HAVING` menyaring kelompok yang totalnya lebih dari 7. `HAVING` dipakai,
 bukan `WHERE`, karena penyaringan dilakukan pada hasil agregat — `WHERE` tidak
 boleh memakai fungsi agregat. Hasilnya:
 
 ```text
     nim    |   nama_mahasiswa   | jumlah_matkul | total_sks
 -----------+--------------------+---------------+-----------
+ 124140210 | Farid Rizky Fauzan |             5 |        15
  124140001 | Andi Pratama       |             3 |         9
  124140003 | Cahyo Nugroho      |             3 |         9
  124140005 | Eko Saputra        |             3 |         9
- 124140210 | Farid Rizky Fauzan |             3 |         9
 (4 rows)
 ```
 
 Bunga Lestari dan Dewi Anggraini tidak muncul karena total SKS-nya hanya 6,
-tidak lebih besar dari 6.
+tidak lebih besar dari 7. Baris NIM saya muncul paling atas dengan total 15 SKS
+karena lima mata kuliah yang saya ambil semuanya ber-SKS 3.
 
 **Commit:** [`47b11b6` — GROUP BY + HAVING](https://github.com/zann06/Hadns-on-PAW/commit/47b11b6)
 

@@ -9,7 +9,10 @@ ditulis dari perkiraan. PostgreSQL yang dipakai adalah cluster uji di port 5433
 | Bagian | Yang diuji | Hasil |
 |---|---|---|
 | 1 | `schema.sql` + `seed.sql` | 3 tabel, 5 mahasiswa, 12 matkul, 12 KRS |
-| 1 | `query.sql` | 1.2 menambah 1 mahasiswa + 3 KRS, 1.3 JOIN 15 baris, 1.4 HAVING 4 baris |
+| 1 | `query.sql` Soal 1.1 | 1 mahasiswa baru + **5** KRS (3 + (A mod 3) = 3 + 2) |
+| 1 | `query.sql` Soal 1.2 | 9 matkul SKS 3 urut nama; `IF404` berubah 2 → 3 → 2 |
+| 1 | `query.sql` Soal 2.1 | JOIN tiga tabel, **17 baris** |
+| 1 | `query.sql` Soal 2.2 | `HAVING > 7`, **4 baris** |
 | 2 | `coba.py` | 9 matkul SKS 3 urut nama, `IF405` tersimpan, idempoten |
 | 2 | `tanpa_commit.py` | `IF406` **tidak** ada di database walau dijalankan 2x |
 | 3 | Alembic | 2 migrasi berurutan, `current = 33b8634c638f (head)` |
@@ -55,24 +58,121 @@ Foreign-key constraints:
    tabel   | jumlah
 -----------+--------
  mahasiswa |      6
- matkul    |     13
- krs       |     15
+ matkul    |     12
+ krs       |     17
 (3 rows)
 ```
 
-Angka 13 pada `matkul` berasal dari `IF405` yang ditambahkan `coba.py`
-(Bagian 2), karena Bagian 1 dan 2 memakai database yang sama.
+Angka 17 berasal dari 12 baris seed + 5 baris milik NIM `124140210`.
 
-### Hasil 1.4 — total SKS lebih dari 6
+### Hasil Soal 1.1 — lima mata kuliah untuk NIM 124140210
+
+A = 5, sehingga jumlah mata kuliah = 3 + (5 mod 3) = 3 + 2 = 5.
+
+```text
+INSERT 0 1
+INSERT 0 5
+    nim    |        nama        | kode  |    mata_kuliah    | sks | semester
+-----------+--------------------+-------+-------------------+-----+----------
+ 124140210 | Farid Rizky Fauzan | IF201 | Struktur Data     |   3 |        3
+ 124140210 | Farid Rizky Fauzan | IF202 | Basis Data        |   3 |        3
+ 124140210 | Farid Rizky Fauzan | IF301 | Pemrograman Web   |   3 |        3
+ 124140210 | Farid Rizky Fauzan | IF302 | Jaringan Komputer |   3 |        3
+ 124140210 | Farid Rizky Fauzan | IF303 | Kecerdasan Buatan |   3 |        3
+(5 rows)
+```
+
+### Hasil Soal 1.2 — mata kuliah SKS 3 urut nama
+
+```text
+ kode  |           nama            | sks
+-------+---------------------------+-----
+ IF101 | Algoritma dan Pemrograman |   3
+ IF202 | Basis Data                |   3
+ IF302 | Jaringan Komputer         |   3
+ IF303 | Kecerdasan Buatan         |   3
+ IF102 | Pemrograman Dasar         |   3
+ IF301 | Pemrograman Web           |   3
+ IF401 | Rekayasa Perangkat Lunak  |   3
+ IF203 | Sistem Operasi            |   3
+ IF201 | Struktur Data             |   3
+(9 rows)
+```
+
+### Hasil Soal 1.2 — SELECT sebelum dan sesudah UPDATE
+
+```text
+-- sebelum
+ kode  |              nama              | sks
+-------+--------------------------------+-----
+ IF404 | Interaksi Manusia dan Komputer |   2
+(1 row)
+
+UPDATE matkul SET sks = 3 WHERE kode = 'IF404';
+UPDATE 1
+
+-- sesudah
+ kode  |              nama              | sks
+-------+--------------------------------+-----
+ IF404 | Interaksi Manusia dan Komputer |   3
+(1 row)
+```
+
+`UPDATE 1` menunjukkan hanya satu baris yang berubah. Tanpa `WHERE`, seluruh
+baris tabel akan ikut terubah. Sesudah bukti diambil, `IF404` dikembalikan ke
+2 SKS agar Soal 2.1 dan 2.2 memakai data seed yang sama.
+
+### Hasil Soal 2.1 — JOIN tiga tabel semester 3
+
+```text
+    nim    |   nama_mahasiswa   | kelas | kode  |    nama_matkul    | sks | nilai
+-----------+--------------------+-------+-------+-------------------+-----+-------
+ 124140001 | Andi Pratama       | RA    | IF201 | Struktur Data     |   3 | A
+ 124140001 | Andi Pratama       | RA    | IF202 | Basis Data        |   3 | AB
+ 124140001 | Andi Pratama       | RA    | IF203 | Sistem Operasi    |   3 | B
+ 124140002 | Bunga Lestari      | RA    | IF201 | Struktur Data     |   3 | AB
+ 124140002 | Bunga Lestari      | RA    | IF202 | Basis Data        |   3 | A
+ 124140003 | Cahyo Nugroho      | RB    | IF201 | Struktur Data     |   3 | B
+ 124140003 | Cahyo Nugroho      | RB    | IF202 | Basis Data        |   3 | BC
+ 124140003 | Cahyo Nugroho      | RB    | IF203 | Sistem Operasi    |   3 | A
+ 124140004 | Dewi Anggraini     | RB    | IF202 | Basis Data        |   3 | A
+ 124140005 | Eko Saputra        | RA    | IF201 | Struktur Data     |   3 | A
+ 124140005 | Eko Saputra        | RA    | IF202 | Basis Data        |   3 | AB
+ 124140005 | Eko Saputra        | RA    | IF203 | Sistem Operasi    |   3 | A
+ 124140210 | Farid Rizky Fauzan | RA    | IF201 | Struktur Data     |   3 |
+ 124140210 | Farid Rizky Fauzan | RA    | IF202 | Basis Data        |   3 |
+ 124140210 | Farid Rizky Fauzan | RA    | IF301 | Pemrograman Web   |   3 |
+ 124140210 | Farid Rizky Fauzan | RA    | IF302 | Jaringan Komputer |   3 |
+ 124140210 | Farid Rizky Fauzan | RA    | IF303 | Kecerdasan Buatan |   3 |
+(17 rows)
+```
+
+### Hasil Soal 2.2 — total SKS di atas 6 + B = 7
 
 ```text
     nim    |   nama_mahasiswa   | jumlah_matkul | total_sks
 -----------+--------------------+---------------+-----------
+ 124140210 | Farid Rizky Fauzan |             5 |        15
  124140001 | Andi Pratama       |             3 |         9
  124140003 | Cahyo Nugroho      |             3 |         9
  124140005 | Eko Saputra        |             3 |         9
- 124140210 | Farid Rizky Fauzan |             3 |         9
 (4 rows)
+```
+
+Bunga Lestari dan Dewi Anggraini tidak muncul karena total SKS-nya 6, tidak
+lebih besar dari 7.
+
+### `query.sql` aman dijalankan berulang
+
+Dijalankan dua kali berturut-turut, jumlah baris tidak bertambah:
+
+```text
+   tabel   | jumlah
+-----------+--------
+ mahasiswa |      6
+ matkul    |     12
+ krs       |     17
+(3 rows)
 ```
 
 ### Constraint terbukti menolak data salah

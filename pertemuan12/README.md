@@ -15,7 +15,7 @@ pertemuan12/
 ├── uts-backend/          # Bagian 4: API Rak Buku (kategori, buku, statistik)
 ├── uts-frontend/         # Bagian 4: website UTS (Vite + React) memakai API
 ├── docs/                 # bukti uji dan tangkapan layar
-├── JAWABAN.md            # jawaban 16 soal + tautan commit
+├── JAWABAN.md            # jawaban tiap soal + tautan commit
 └── README.md
 ```
 
@@ -103,10 +103,18 @@ DB_NAME=krs_124140210
 hanya `.env.example` sebagai contoh. URL database di Alembic juga diambil dari
 `.env` saat runtime (`alembic/env.py`), bukan ditulis di `alembic.ini`.
 
-## Nilai A
+## Nilai A dan B
 
 Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
 `GET /matkul` adalah **5 + A = 10** data.
+
+Digit kedua dari belakang adalah **1**, sehingga **B = 1**. Keduanya dipakai di
+Tingkat 1 dan 2:
+
+| Soal | Aturan di lembar | Nilai untuk NIM ini |
+|---|---|---|
+| 1.1 | 3 + (A mod 3) mata kuliah | 3 + (5 mod 3) = **5** |
+| 2.2 | total SKS di atas 6 + B | `HAVING SUM(mk.sks) > 7` |
 
 ## Hasil Pengujian
 
@@ -118,7 +126,7 @@ Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
 
 ## Dokumentasi Penting
 
-- [`JAWABAN.md`](JAWABAN.md) — jawaban 16 soal beserta tautan commit.
+- [`JAWABAN.md`](JAWABAN.md) — jawaban tiap soal lembar P12 beserta tautan commit.
 - [`docs/bukti-uji.md`](docs/bukti-uji.md) — keluaran terminal setiap pengujian.
 - [`docs/screenshots/`](docs/screenshots/) — Swagger, halaman koleksi, form, dan statistik.
 
