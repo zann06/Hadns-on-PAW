@@ -1,0 +1,29 @@
+.kartu {
+  border: 2px solid var(--utama);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.kartu:hover {
+  background: #f2f2f2;
+}
+
+.judul {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.judul a {
+  color: var(--utama);
+  text-decoration: none;
+}
+
+.judul a:hover {
+  text-decoration: underline;
+}
+
+.keterangan {
+  margin: 0 0 10px;
+  color: #555;
+}

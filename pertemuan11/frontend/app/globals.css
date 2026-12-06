@@ -1,0 +1,93 @@
+:root {
+  --utama: hsl(180, 60%, 40%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  color: var(--utama);
+}
+
+button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--utama);
+  background: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[role="alert"] {
+  color: #8c1515;
+}
+
+.navigasi {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 16px;
+}
+
+.navigasi a {
+  color: var(--utama);
+  text-decoration: none;
+}
+
+.navigasi a:hover {
+  text-decoration: underline;
+}
+
+.total-sks {
+  margin-left: auto;
+  font-weight: bold;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+th {
+  background: #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.galat {
+  margin: 2px 0 10px;
+  font-size: 0.9rem;
+}
+
+.sukses {
+  margin: 2px 0 10px;
+  font-size: 0.9rem;
+  color: #1a6b1a;
+}
