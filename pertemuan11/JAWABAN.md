@@ -22,7 +22,7 @@ Digit terakhir NIM **124140210** adalah **0**, sehingga **A = 5**. Batas bawaan
 | 2.1–2.4 | [`44f8e99`](https://github.com/zann06/Hadns-on-PAW/commit/44f8e99) | TODO 1, TODO 2, dan `GET /halo/{nama}` |
 | 3.1–3.4 | [`682e18c`](https://github.com/zann06/Hadns-on-PAW/commit/682e18c) | `MatkulIn`/`MatkulOut`, POST 201/409, PUT 404 |
 | 4.1–4.2 | [`35fca47`](https://github.com/zann06/Hadns-on-PAW/commit/35fca47) | DELETE 204 + pengujian otomatis 23 tes |
-| 4.3–4.4 | [`59093dc`](https://github.com/zann06/Hadns-on-PAW/commit/59093dc) | Halaman KRS Next.js + pemetaan error 422 |
+| 4.3–4.4 | [`02d2628`](https://github.com/zann06/Hadns-on-PAW/commit/02d2628) | Frontend P7 tersambung API + pemetaan error 422 |
 
 ---
 
@@ -432,16 +432,21 @@ Bukti respons lengkap ada di
 Backend memakai konfigurasi CORS dari Bagian 1. Frontend Next.js ada di
 `pertemuan11/frontend`. Alamat API diambil dari
 `NEXT_PUBLIC_API_URL` dengan fallback `http://localhost:8000`
-(lihat `frontend/lib/api.ts`).
+(lihat `frontend/lib/api.js`).
 
-Halaman `app/krs/page.tsx`:
+Halaman `app/krs/page.js`:
 
 - memuat data dengan `GET /matkul?limit=100`;
 - menampilkan tabel kode, nama, dan SKS;
 - mengirim `POST /matkul` dari formulir tambah;
-- mengirim `PUT /matkul/{kode}` saat tombol **Ubah** dipakai;
-- mengirim `DELETE /matkul/{kode}` saat tombol **Hapus** dipakai;
-- menampilkan notifikasi sukses/error.
+- menampilkan pesan berhasil saat server membalas 201;
+- menampilkan pesan galat dari `detail` saat server membalas 409 atau 422.
+
+Frontend ini adalah proyek P7 yang dilanjutkan, bukan proyek baru. Semua TODO P7
+dikerjakan di `02 Hands-on/P7 - React JS - Hands-on/starter/`, lalu hasilnya
+disalin ke `pertemuan11/frontend`. Karena sumber datanya sekarang API, kode
+matkul yang tampil mengikuti data backend (`IF101` dan seterusnya), bukan lagi
+`IF25-22014` dari `public/matkul.json`.
 
 Cara menjalankan:
 
@@ -457,51 +462,66 @@ npm run dev
 ```
 
 Buka `http://localhost:3000/krs`. Tangkapan layar:
-[`docs/screenshots/krs-page.png`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/docs/screenshots/krs-page.png).
+[`frontend/docs/screenshots/krs-tambah.png`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/frontend/docs/screenshots/krs-tambah.png).
 
-**Commit:** [`59093dc` — frontend KRS](https://github.com/zann06/Hadns-on-PAW/commit/59093dc)
+**Commit:** [`02d2628` — frontend P7 tersambung API](https://github.com/zann06/Hadns-on-PAW/commit/02d2628)
 
 ## 4. Formulir tambah menampilkan pesan dari `detail` respons 422 di dekat kolomnya
 
 Form sengaja memakai `noValidate` agar validasi HTML browser tidak memblokir
 pengiriman. Dengan begitu, data yang salah tetap dikirim ke FastAPI dan respons
-422 bisa diolah. Kode inti di `app/krs/page.tsx`:
+422 bisa diolah. Kode inti di `lib/api.js` dan `app/krs/page.js`:
 
-```tsx
-if (response.status === 422) {
-  const errors: FieldErrors = {};
-  if (Array.isArray(body?.detail)) {
+```js
+export function galatPerKolom(body) {
+  const hasil = {};
+
+  if (body && Array.isArray(body.detail)) {
     for (const item of body.detail) {
-      const field = item.loc[item.loc.length - 1];
-      if (field === "kode" || field === "nama" || field === "sks") {
-        errors[field] = pesanValidasi(item);
+      const kolom = item.loc[item.loc.length - 1];
+
+      if (kolom === "kode" || kolom === "nama" || kolom === "sks") {
+        hasil[kolom] = item.msg;
       }
     }
   }
-  setFieldErrors(errors);
+
+  return hasil;
+}
+```
+
+```js
+if (hasil.status === 422) {
+  setGalatKolom(galatPerKolom(hasil.body));
+  return;
 }
 ```
 
 `detail` adalah array error dari Pydantic. `loc` menunjukkan lokasi error,
-misalnya `["body", "kode"]`; elemen terakhirnya adalah nama field. Pesan
-`msg` ditempelkan ke state `fieldErrors`, lalu dirender tepat di bawah input
-yang bersangkutan. `pesanValidasi()` menambahkan petunjuk singkat berbahasa
-Indonesia, tetapi tetap menyertakan `msg` asli dari FastAPI.
+misalnya `["body", "kode"]`; elemen terakhirnya adalah nama field. Pesan `msg`
+ditempelkan ke state `galatKolom`, lalu dirender tepat di bawah input yang
+bersangkutan.
 
-Contoh hasil di UI saat `kode=IF`, `nama=A`, `sks=0`:
+Contoh hasil di UI saat `kode=IF`, `nama=A`, `sks=9` (validasi lokal) dan saat
+`kode=IF-101` (ditolak server):
 
 ```text
-#kode-error  → Error kode: Teks terlalu pendek: String should have at least 5 characters
-#nama-error  → Error nama: Teks terlalu pendek: String should have at least 3 characters
-#sks-error   → Error SKS: Nilai terlalu kecil: Input should be greater than or equal to 1
+#kode  → Kode minimal 5 karakter.
+#nama  → Nama minimal 3 karakter.
+#sks   → SKS harus bilangan bulat 1 sampai 6.
+
+#kode  → String should match pattern '^[A-Z]{2,3}\d{3}$'
 ```
 
+Baris terakhir berasal dari FastAPI dan hanya tampil di bawah kolom kode, tidak
+diulang sebagai ringkasan di atas formulir.
+
 Tangkapan layar:
-[`docs/screenshots/validasi-422.png`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/docs/screenshots/validasi-422.png).
+[`frontend/docs/screenshots/krs-422.png`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/frontend/docs/screenshots/krs-422.png).
 Bukti pengujian UI lengkap:
 [`docs/bukti-ui.md`](https://github.com/zann06/Hadns-on-PAW/blob/main/pertemuan11/docs/bukti-ui.md).
 
-**Commit:** [`59093dc` — error 422 di form](https://github.com/zann06/Hadns-on-PAW/commit/59093dc)
+**Commit:** [`02d2628` — error 422 di form](https://github.com/zann06/Hadns-on-PAW/commit/02d2628)
 
 ---
 

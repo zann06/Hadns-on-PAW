@@ -2,6 +2,10 @@
 
 Repository latihan pribadi untuk hands-on **Pengembangan Aplikasi Web (PAW)**.
 
+- **Pertemuan 7** — React JS: komponen, props, CSS Modules, state, routing,
+  formulir terkendali, dan Context. Semua TODO dikerjakan di
+  `02 Hands-on/P7 - React JS - Hands-on/starter/`, lalu dipakai ulang sebagai
+  frontend Pertemuan 11.
 - **Pertemuan 11** — FastAPI: server pertama, routing, request/response model,
   REST, CORS, dan halaman KRS Next.js.
 - **Pertemuan 12** — PostgreSQL: SQL manual, SQLAlchemy, migrasi Alembic, API
@@ -18,10 +22,14 @@ Repository latihan pribadi untuk hands-on **Pengembangan Aplikasi Web (PAW)**.
 ## Isi Repository
 
 ```
+02 Hands-on/                 # lembar hands-on + hasil kerja tiap pertemuan
+└── P7 - React JS - Hands-on/
+    └── starter/             # TODO P7 selesai + tersambung ke API P11
+
 pertemuan11/                 # FastAPI (tanpa basis data, data di list Python)
 ├── starter/                 # server pertama
 ├── backend/                 # API CRUD /matkul + CORS + pytest
-├── frontend/                # halaman KRS Next.js
+├── frontend/                # halaman KRS Next.js (lanjutan proyek P7)
 ├── docs/                    # bukti uji, catatan console, screenshot
 └── JAWABAN.md
 
@@ -36,6 +44,14 @@ pertemuan12/                 # PostgreSQL + SQLAlchemy + Alembic
 ```
 
 ## Cara Menjalankan
+
+### Pertemuan 7
+
+```bash
+cd "02 Hands-on/P7 - React JS - Hands-on/starter"
+npm install && npm run dev
+# Butuh backend P11 di http://localhost:8000
+```
 
 ### Pertemuan 11
 
@@ -104,14 +120,18 @@ dan P12.
 
 | Folder | Perintah | Hasil |
 |---|---|---|
+| `02 Hands-on/P7 .../starter` | `npm run build` | 6 rute, sukses |
 | `pertemuan11/backend` | `pytest -v` | 23 passed |
+| `pertemuan11/frontend` | `npm run build` | 6 rute, sukses |
 | `pertemuan12/backend` | `pytest -q` | 13 passed |
 | `pertemuan12/uts-backend` | `pytest -q` | 9 passed |
 | `pertemuan12/uts-frontend` | `npm run build` | 43 modul, sukses |
 
 ## Tautan Penting
 
+- Hasil P7: [`02 Hands-on/P7 - React JS - Hands-on/starter/`](<02 Hands-on/P7 - React JS - Hands-on/starter/>)
 - Jawaban P11: [`pertemuan11/JAWABAN.md`](pertemuan11/JAWABAN.md)
+- Bukti uji P11: [`pertemuan11/docs/bukti-ui.md`](pertemuan11/docs/bukti-ui.md)
 - Jawaban P12: [`pertemuan12/JAWABAN.md`](pertemuan12/JAWABAN.md)
 - Bukti uji P12: [`pertemuan12/docs/bukti-uji.md`](pertemuan12/docs/bukti-uji.md)
 - Tangkapan layar P12: [`pertemuan12/docs/screenshots/`](pertemuan12/docs/screenshots/)

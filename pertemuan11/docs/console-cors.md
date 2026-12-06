@@ -25,10 +25,11 @@ GET http://localhost:8001/matkul?limit=100 — net::ERR_FAILED
 Failed to load resource: net::ERR_FAILED
 ```
 
-Di halaman KRS, tabel tidak terisi dan muncul kartu **“Gagal memuat data”**.
-Penyebabnya: browser menerapkan *same-origin policy*. Respons dari port 8001
-tidak memiliki header `Access-Control-Allow-Origin`, sehingga browser menolak
-memberikan respons tersebut ke JavaScript halaman di port 3000.
+Di halaman KRS, tabel tidak terisi dan muncul pesan
+**“Gagal memuat mata kuliah: …”**. Penyebabnya: browser menerapkan
+*same-origin policy*. Respons dari port 8001 tidak memiliki header
+`Access-Control-Allow-Origin`, sehingga browser menolak memberikan respons
+tersebut ke JavaScript halaman di port 3000.
 
 ## Sesudah CORS dipasang
 
@@ -50,12 +51,12 @@ Pesan console yang muncul:
 [HMR] connected
 [Fast Refresh] rebuilding
 [Fast Refresh] done in 131ms
-Failed to load resource: the server responded with a status of 404 (Not Found)
 ```
 
 **Tidak ada lagi pesan CORS.** Halaman berhasil memuat 12 matkul dan tabel
-terisi. Pesan `404` tersebut berasal dari request favicon bawaan browser, bukan
-dari API `/matkul`; request API sendiri berhasil dengan status 200.
+terisi. Saat catatan ini dibuat, masih ada satu pesan `404` dari request
+favicon bawaan browser; itu sudah hilang setelah `app/icon.svg` ditambahkan,
+sehingga console sekarang bersih saat halaman dimuat normal.
 
 ## Bukti header dari server
 
