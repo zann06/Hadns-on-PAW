@@ -36,6 +36,66 @@
   cursor: pointer;
 }
 
+.formulir .aksi-saran {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.formulir .aksi-saran button {
+  margin-top: 0;
+}
+
+.formulir .tombol-saran {
+  background: #0f6f6f;
+}
+
+.formulir .tombol-batal {
+  background: #fff;
+  color: #1f2328;
+  border: 1px solid #1f2328;
+}
+
+.formulir .status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.formulir .kotak-saran {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+}
+
+.formulir .label-ai {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f6f6f;
+}
+
+.formulir .isi-saran,
+.formulir .alasan-saran {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+}
+
+.formulir .kotak-saran input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.formulir .tombol-pakai {
+  background: #fff;
+  color: #0f6f6f;
+  border: 1px solid #0f6f6f;
+}
+
 @media (max-width: 480px) {
   .formulir button {
     align-self: stretch;

@@ -68,6 +68,33 @@ export async function hapusBuku(id) {
 }
 
 /**
+ * Minta saran kategori dari layanan AI.
+ * signal dipakai agar permintaan bisa dibatalkan lewat tombol Batal.
+ */
+export async function saranKategori(judul, penulis, signal) {
+  let res
+
+  try {
+    res = await fetch(`${API_BASE}/saran-kategori`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ judul, penulis }),
+      signal,
+    })
+  } catch (err) {
+    if (err.name === 'AbortError') throw err
+    throw new Error('Tidak dapat menghubungi server. Periksa koneksi lalu coba lagi.')
+  }
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new Error(pesanError(body, res.status))
+  }
+
+  return res.json()
+}
+
+/**
  * Mengubah respons error FastAPI menjadi teks yang bisa ditampilkan.
  * Untuk 422, detail berupa array { loc, msg }.
  */
