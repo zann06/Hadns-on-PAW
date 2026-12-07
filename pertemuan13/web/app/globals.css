@@ -1,0 +1,101 @@
+:root {
+  --utama: hsl(180, 60%, 40%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  color: var(--utama);
+}
+
+button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--utama);
+  background: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[role="alert"] {
+  color: #8c1515;
+}
+
+.ringkas {
+  max-width: 640px;
+}
+
+.ringkas textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.ringkas .aksi {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.ringkas .status {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.ringkas .label-ai {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--utama);
+}
+
+.ringkas .hasil {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.ringkas .hasil ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.ringkas .hasil textarea {
+  min-height: 120px;
+}
+
+.ringkas .kategori {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.ringkas .hitung {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #666;
+}
