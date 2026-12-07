@@ -112,3 +112,23 @@ def test_statistik_jumlah_10():
     data = respons.json()
     assert len(data) == 7
     assert sum(baris["jumlah_buku"] for baris in data) == 10
+
+
+def test_saran_kategori_validasi_422():
+    respons = client.post("/saran-kategori", json={"judul": "ab", "penulis": "x"})
+    assert respons.status_code == 422
+    lokasi = {d["loc"][-1] for d in respons.json()["detail"]}
+    assert lokasi == {"judul", "penulis"}
+
+
+def test_saran_kategori_mode_tiruan():
+    respons = client.post(
+        "/saran-kategori",
+        json={"judul": "Buku Uji Saran", "penulis": "Farid"},
+    )
+    assert respons.status_code == 200
+
+    body = respons.json()
+    daftar = {k["nama"] for k in client.get("/kategori").json()}
+    assert body["kategori"] in daftar
+    assert body["alasan"]
